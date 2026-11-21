@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>学伴 StudyMate · 交互原型</title>
+<style>
+  :root{
+    --primary:#1F6FB2; --primary-d:#164E82; --accent:#2A9D8F;
+    --bg:#F4F8FC; --card:#FFFFFF; --line:#DCE7F2; --text:#1B2B3A;
+    --muted:#6B7C8D; --soft:#EAF2FA; --soft2:#E8F6F3; --warn:#D99A2B;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans CJK SC","WenQuanYi Micro Hei",sans-serif;
+       background:var(--bg);color:var(--text);font-size:14px}
+  .topbar{height:58px;background:var(--primary);color:#fff;display:flex;
+          align-items:center;padding:0 22px;gap:14px}
+  .logo{width:30px;height:30px;border-radius:9px;background:#fff;color:var(--primary);
+        display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px}
+  .brand{font-size:17px;font-weight:700;letter-spacing:.5px}
+  .brand span{font-weight:400;opacity:.8;font-size:13px;margin-left:8px}
+  .topright{margin-left:auto;font-size:12px;opacity:.9;display:flex;gap:18px;align-items:center}
+  .badge{background:rgba(255,255,255,.18);padding:4px 10px;border-radius:12px}
+  .layout{display:flex;height:calc(100vh - 58px)}
+  .nav{width:196px;background:#fff;border-right:1px solid var(--line);padding:14px 10px;
+       flex-shrink:0;overflow:auto}
+  .nav h4{font-size:11px;color:var(--muted);letter-spacing:1px;margin:12px 10px 8px}
+  .nav a{display:block;padding:9px 12px;border-radius:8px;color:var(--text);
+         text-decoration:none;font-size:13px;margin-bottom:3px;cursor:pointer}
+  .nav a:hover{background:var(--soft)}
+  .nav a.on{background:var(--primary);color:#fff;font-weight:600}
+  .main{flex:1;padding:22px 26px;overflow:auto}
+  .page{display:none}
+  .page.on{display:block}
+  .phead{margin-bottom:16px}
+  .phead h2{font-size:20px;color:var(--primary-d)}
+  .phead p{color:var(--muted);font-size:12.5px;margin-top:5px}
+  .grid{display:grid;gap:14px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:1fr 1fr}
+  .g21{grid-template-columns:1.45fr 1fr}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+        padding:16px;box-shadow:0 2px 10px rgba(31,111,178,.05)}
+  .card h3{font-size:14px;color:var(--primary-d);margin-bottom:12px;
+           display:flex;align-items:center;justify-content:space-between}
+  .tag{font-size:11px;background:var(--soft2);color:var(--accent);
+       padding:3px 9px;border-radius:10px;font-weight:600}
+  .rule{margin-top:16px;background:var(--soft);border-left:3px solid var(--primary);
+        border-radius:0 8px 8px 0;padding:11px 14px;font-size:12px;color:#40566B;line-height:1.8}
+  .rule b{color:var(--primary-d)}
+  /* 对话 */
+  .chat{display:flex;flex-direction:column;height:430px}
+  .msgs{flex:1;overflow:auto;padding-right:6px}
+  .msg{max-width:78%;padding:10px 13px;border-radius:12px;margin-bottom:12px;
+       line-height:1.7;font-size:13px}
+  .msg.u{background:var(--primary);color:#fff;margin-left:auto;border-bottom-right-radius:3px}
+  .msg.a{background:var(--soft);border-bottom-left-radius:3px}
+  .trace{background:#F7FAFD;border:1px dashed var(--line);border-radius:8px;
+         margin-top:8px;padding:9px 11px;font-size:11.5px;color:#4A6076;font-family:monospace}
+  .trace summary{cursor:pointer;color:var(--primary);font-family:inherit;font-weight:600}
+  .inputbar{display:flex;gap:9px;margin-top:12px}
+  .inputbar input{flex:1;border:1px solid var(--line);border-radius:9px;
+                  padding:11px 13px;font-size:13px;font-family:inherit;outline:none}
+  .inputbar input:focus{border-color:var(--primary)}
+  .btn{background:var(--primary);color:#fff;border:0;border-radius:9px;
+       padding:11px 18px;font-size:13px;cursor:pointer;font-family:inherit}
+  .btn.ghost{background:#fff;color:var(--primary);border:1px solid var(--line)}
+  .btn.sm{padding:6px 12px;font-size:12px}
+  .chip{display:inline-block;background:var(--soft);border:1px solid var(--line);
+        border-radius:14px;padding:5px 11px;font-size:11.5px;margin:0 6px 7px 0;cursor:pointer}
+  /* 表格 */
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th{background:var(--soft);color:var(--primary-d);text-align:left;
+     padding:9px 10px;font-weight:600;border-bottom:1px solid var(--line)}
+  td{padding:9px 10px;border-bottom:1px solid #EEF3F8}
+  tr:last-child td{border-bottom:0}
+  .done{color:var(--accent);font-weight:600}
+  .late{color:#C4553B;font-weight:600}
+  .pill{font-size:11px;padding:2px 8px;border-radius:9px;background:var(--soft);color:var(--primary)}
+  .pill.g{background:var(--soft2);color:var(--accent)}
+  .pill.w{background:#FFF4E0;color:var(--warn)}
+  /* 计划 */
+  .planrow{display:flex;align-items:center;gap:12px;padding:10px 4px;
+           border-bottom:1px solid #EEF3F8;font-size:12.5px}
+  .day{width:96px;color:var(--primary);font-weight:600;flex-shrink:0}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);flex-shrink:0}
+  .dot.r{background:var(--warn)}
+  /* 概览卡 */
+  .kpi{text-align:center;padding:16px 8px}
+  .kpi .n{font-size:27px;font-weight:800;color:var(--primary)}
+  .kpi .t{font-size:12px;color:var(--muted);margin-top:5px}
+  .list li{list-style:none;padding:9px 2px;border-bottom:1px solid #EEF3F8;font-size:12.5px;
+           display:flex;justify-content:space-between}
+  .list li:last-child{border-bottom:0}
+  .formrow{display:flex;align-items:center;gap:12px;margin-bottom:13px;font-size:13px}
+  .formrow label{width:120px;color:var(--muted)}
+  .formrow input,.formrow select{flex:1;border:1px solid var(--line);border-radius:8px;
+       padding:9px 11px;font-family:inherit;font-size:13px;outline:none}
+  .switch{width:44px;height:23px;border-radius:14px;background:var(--accent);position:relative;cursor:pointer}
+  .switch i{position:absolute;right:3px;top:3px;width:17px;height:17px;border-radius:50%;background:#fff}
+  .modal{display:none;position:fixed;inset:0;background:rgba(20,40,60,.35);
+         align-items:center;justify-content:center;z-index:9}
+  .modal.on{display:flex}
+  .modal .box{background:#fff;border-radius:14px;padding:22px;width:380px}
+  .modal h3{margin-bottom:14px;color:var(--primary-d)}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="logo">伴</div>
+  <div class="brand">学伴 StudyMate <span>交互原型 · 前台应用 + 后台管理</span></div>
+  <div class="topright"><span class="badge">deepseek-flash</span><span>学伴小队</span></div>
+</div>
+
+<div class="layout">
+  <div class="nav">
+    <h4>前台应用原型</h4>
+    <a class="on" onclick="show('p1',this)">对话首页</a>
+    <a onclick="show('p2',this)">一句话建计划</a>
+    <a onclick="show('p3',this)">今日概览</a>
+    <a onclick="show('p4',this)">课表管理</a>
+    <a onclick="show('p5',this)">任务管理</a>
+    <a onclick="show('p6',this)">多轮追问</a>
+    <h4>后台管理原型</h4>
+    <a onclick="show('a1',this)">数据总览</a>
+    <a onclick="show('a2',this)">工具注册表</a>
+    <a onclick="show('a3',this)">会话日志</a>
+    <a onclick="show('a4',this)">系统配置</a>
+  </div>
+
+  <div class="main">
+
+  <!-- P1 对话首页 -->
+  <div class="page on" id="p1">
+    <div class="phead"><h2>对话首页</h2><p>自然语言输入是唯一入口，右侧面板同步展示被真实改变的数据。</p></div>
+    <div class="grid g21">
+      <div class="card">
+        <h3>与学伴对话 <span class="tag">会话 01</span></h3>
+        <div class="chat">
+          <div class="msgs" id="msgs">
+            <div class="msg u">周三上午 08:00 有数据结构，帮我记一下</div>
+            <div class="msg a">已登记课程：周三 08:00 数据结构。右侧课表已更新。
+              <details class="trace"><summary>查看工具调用过程</summary>
+                调用 add_course 参数 {"name":"数据结构","day":"周三","time":"08:00"} → 已登记课程</details>
+            </div>
+            <div class="msg u">十天后考离散数学，帮我安排复习，包括命题逻辑和图论</div>
+            <div class="msg a">已生成 11 天逐日计划，打开右侧「复习计划」即可看到每天学什么、学多久。</div>
+          </div>
+          <div style="margin-top:10px">
+            <span class="chip" onclick="quick(this)">加个待办：周五交实验报告</span>
+            <span class="chip" onclick="quick(this)">今天有什么安排</span>
+            <span class="chip" onclick="quick(this)">帮我算一下 (12+8)*3/2</span>
+          </div>
+          <div class="inputbar">
+            <input id="inp" placeholder="随口说一句，例如：下周三交软工报告" value="">
+            <button class="btn" onclick="send()">发送</button>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:14px">
+          <h3>今日安排 <span class="tag">11 月 9 日</span></h3>
+          <ul class="list">
+            <li><span>08:00 数据结构</span><span class="pill">课程</span></li>
+            <li><span>命题逻辑 · 基础概念</span><span class="pill g">计划 60 分钟</span></li>
+            <li><span>软工实验报告</span><span class="pill w">3 天内截止</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>复习计划进度</h3>
+          <div class="planrow"><span class="day">第 1 天</span><span class="dot"></span><span>命题逻辑 · 基础概念</span><span style="margin-left:auto;color:var(--muted)">60 分钟</span></div>
+          <div class="planrow"><span class="day">第 2 天</span><span class="dot"></span><span>命题逻辑 · 真值表</span><span style="margin-left:auto;color:var(--muted)">60 分钟</span></div>
+          <div class="planrow"><span class="day">第 3 天</span><span class="dot r"></span><span>阶段回顾与练习</span><span style="margin-left:auto;color:var(--muted)">45 分钟</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="rule"><b>交互规则：</b>回车或点击「发送」提交；模型需要真实数据或产生副作用时自动调用工具；
+      生成的数据立即刷新右侧面板；每条助手回复可展开查看工具名称、参数与返回值。</div>
+  </div>
+
+  <!-- P2 建计划 -->
+  <div class="page" id="p2">
+    <div class="phead"><h2>一句话建计划并自动拆解</h2><p>输入目标、天数与知识点，系统输出逐日计划，拆解逻辑由确定性算法完成。</p></div>
+    <div class="card" style="margin-bottom:14px">
+      <h3>输入 <span class="tag">杀手级功能</span></h3>
+      <div class="inputbar">
+        <input value="十天后考离散数学，帮我安排复习，包括命题逻辑和图论">
+        <button class="btn" onclick="document.getElementById('p2result').style.display='block'">生成计划</button>
+      </div>
+    </div>
+    <div class="grid g21" id="p2result">
+      <div class="card">
+        <h3>逐日计划表 <span class="tag">11 天 · 4 个知识点</span></h3>
+        <div class="planrow"><span class="day">11-09 第 1 天</span><span class="dot"></span><span>命题逻辑 · 基础概念</span><span style="margin-left:auto">60 分钟</span></div>
+        <div class="planrow"><span class="day">11-10 第 2 天</span><span class="dot"></span><span>命题逻辑 · 真值表与等值演算</span><span style="margin-left:auto">60 分钟</span></div>
+        <div class="planrow"><span class="day">11-11 第 3 天</span><span class="dot r"></span><span>阶段回顾与练习</span><span style="margin-left:auto">45 分钟</span></div>
+        <div class="planrow"><span class="day">11-12 第 4 天</span><span class="dot"></span><span>图论 · 基本概念</span><span style="margin-left:auto">60 分钟</span></div>
+        <div class="planrow"><span class="day">11-13 第 5 天</span><span class="dot"></span><span>图论 · 连通性与遍历</span><span style="margin-left:auto">60 分钟</span></div>
+        <div class="planrow"><span class="day">11-14 第 6 天</span><span class="dot r"></span><span>阶段回顾与练习</span><span style="margin-left:auto">45 分钟</span></div>
+        <div class="planrow"><span class="day">11-15 第 7 天</span><span class="dot"></span><span>命题逻辑 · 综合练习</span><span style="margin-left:auto">60 分钟</span></div>
+        <div class="planrow"><span class="day">11-19 第 11 天</span><span class="dot r"></span><span>总复习与自测</span><span style="margin-left:auto">90 分钟</span></div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:14px">
+          <h3>工具调用轨迹</h3>
+          <div class="trace" style="border-style:solid;display:block">
+            <div><b>create_plan</b></div>
+            <div>参数 {"goal":"离散数学","days":10,"topics":["命题逻辑","图论"]}</div>
+            <div style="margin-top:6px">→ 已生成 11 天计划，写入 plans.json</div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>拆解规则</h3>
+          <ul class="list">
+            <li><span>知识点按天均分</span><span class="pill g">确定性</span></li>
+            <li><span>每三天插入回顾</span><span class="pill g">确定性</span></li>
+            <li><span>末日总复习 +30 分钟</span><span class="pill g">确定性</span></li>
+            <li><span>模型只负责理解输入</span><span class="pill">不参与计算</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="rule"><b>交互规则：</b>日期支持「十天后 / 下周三 / 2026-11-20 / 明天」，统一解析成标准日期；
+      知识点多于天数则一天多个，少于天数则把剩余天数转为练习与复盘轮换；同样输入必得同样输出。</div>
+  </div>
+
+  <!-- P3 今日概览 -->
+  <div class="page" id="p3">
+    <div class="phead"><h2>今日概览</h2><p>把课表、任务、计划汇总到一屏，替代在三个系统之间来回切换。</p></div>
+    <div class="grid g3" style="margin-bottom:14px">
+      <div class="card kpi"><div class="n">2</div><div class="t">今日课程</div></div>
+      <div class="card kpi"><div class="n">3</div><div class="t">待办任务</div></div>
+      <div class="card kpi"><div class="n">60</div><div class="t">计划学习分钟</div></div>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h3>今日时间线</h3>
+        <ul class="list">
+          <li><span>08:00 数据结构</span><span class="pill">课程</span></li>
+          <li><span>10:00 高等数学</span><span class="pill">课程</span></li>
+          <li><span>14:00 命题逻辑 · 基础概念</span><span class="pill g">计划</span></li>
+          <li><span>20:00 软工实验报告</span><span class="pill w">3 天内截止</span></li>
+        </ul>
+      </div>
+      <div class="card"><h3>临期提醒</h3>
+        <ul class="list">
+          <li><span>软工实验报告</span><span class="late">还剩 3 天</span></li>
+          <li><span>离散数学小测</span><span class="late">还剩 5 天</span></li>
+          <li><span>英语四级报名</span><span class="done">已完成</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="rule"><b>交互规则：</b>三天内截止的任务自动高亮，逾期标红；数据来自本地文件，刷新页面重新读取；
+      「导出学习报告」按当前课表、任务与计划生成文本。</div>
+  </div>
+
+  <!-- P4 课表 -->
+  <div class="page" id="p4">
+    <div class="phead"><h2>课表管理</h2><p>支持自然语言登记，也支持表单新增；同一时段冲突时给出提示。</p></div>
+    <div class="grid g21">
+      <div class="card"><h3>本周课表 <button class="btn ghost sm" onclick="openModal()">新增课程</button></h3>
+        <table><thead><tr><th>星期</th><th>时间</th><th>课程</th><th>地点</th></tr></thead><tbody>
+          <tr><td>周一</td><td>08:00</td><td>高等数学</td><td>教三 201</td></tr>
+          <tr><td>周二</td><td>10:00</td><td>Java 程序设计</td><td>实验楼 B402</td></tr>
+          <tr><td>周三</td><td>08:00</td><td>数据结构</td><td>教三 305</td></tr>
+          <tr><td>周四</td><td>14:00</td><td>软件工程</td><td>教二 108</td></tr>
+          <tr><td>周五</td><td>10:00</td><td>离散数学</td><td>教三 210</td></tr>
+        </tbody></table>
+      </div>
+      <div class="card"><h3>自然语言录入示例</h3>
+        <div class="msg u" style="max-width:100%">周三上午 08:00 有数据结构</div>
+        <div class="msg a" style="max-width:100%">已登记课程：周三 08:00 数据结构。
+          <details class="trace" open><summary>查看工具调用过程</summary>
+            调用 add_course → 已登记课程，课表已刷新</details>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin-top:8px">课程名与时间线索同时出现时，识别为登记课程而不是普通聊天。</p>
+      </div>
+    </div>
+    <div class="rule"><b>交互规则：</b>「新增课程」弹窗填写星期、时间、课程名、地点后提交；
+      若同一星期同一时间已有课程，弹出冲突提示并保留原记录。</div>
+  </div>
+
+  <!-- P5 任务 -->
+  <div class="page" id="p5">
+    <div class="phead"><h2>任务管理</h2><p>随口说一句即可登记，截止日期统一解析成标准日期后计算剩余天数。</p></div>
+    <div class="grid g21">
+      <div class="card"><h3>待办清单 <button class="btn ghost sm" onclick="openModal()">新增任务</button></h3>
+        <table><thead><tr><th>状态</th><th>任务</th><th>截止日期</th><th>剩余</th></tr></thead><tbody>
+          <tr><td><span class="pill">未完成</span></td><td>软工实验报告</td><td>2026-11-12</td><td class="late">3 天</td></tr>
+          <tr><td><span class="pill">未完成</span></td><td>离散数学小测复习</td><td>2026-11-14</td><td>5 天</td></tr>
+          <tr><td><span class="pill">未完成</span></td><td>英语四级报名</td><td>2026-11-20</td><td>11 天</td></tr>
+          <tr><td><span class="pill g">已完成</span></td><td>数据结构第三章作业</td><td>2026-11-05</td><td class="done">已完成</td></tr>
+        </tbody></table>
+      </div>
+      <div class="card"><h3>状态说明</h3>
+        <ul class="list">
+          <li><span>三天内截止</span><span class="pill w">自动高亮</span></li>
+          <li><span>已过期未完成</span><span class="pill" style="background:#FBE9E5;color:#C4553B">标红</span></li>
+          <li><span>点击「完成」</span><span class="pill g">状态持久化</span></li>
+          <li><span>关闭程序后重启</span><span class="pill g">数据仍在</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="rule"><b>交互规则：</b>任务支持添加、查看、完成、删除；相对日期在写入前解析成标准日期；
+      完成与删除立即写回本地文件，不做二次确认以免打断对话流程。</div>
+  </div>
+
+  <!-- P6 多轮追问 -->
+  <div class="page" id="p6">
+    <div class="phead"><h2>多轮上下文追问</h2><p>每个会话保留最近二十条消息，刷新页面与重启服务后都能接着聊。</p></div>
+    <div class="card">
+      <h3>会话 01 <span class="tag">上下文生效</span></h3>
+      <div class="chat" style="height:390px">
+        <div class="msgs">
+          <div class="msg u">把「第一阶段：完成智能体原型」写进 notes/plan.md</div>
+          <div class="msg a">已写入文件 notes/plan.md。</div>
+          <div class="msg u">再帮我看看里面写了什么</div>
+          <div class="msg a">文件内容是「第一阶段：完成智能体原型」。
+            <details class="trace" open><summary>查看工具调用过程</summary>
+              调用 read_file 参数 {"path":"notes/plan.md"} → 由上下文推断出所指文件</details>
+          </div>
+          <div class="msg u">刚才那个计划第一天学什么</div>
+          <div class="msg a">第 1 天是「命题逻辑 · 基础概念」，计划 60 分钟。</div>
+        </div>
+        <div class="inputbar"><input placeholder="继续追问…"><button class="btn">发送</button></div>
+      </div>
+    </div>
+    <div class="rule"><b>交互规则：</b>「里面」「刚才那个」「再看看」这类指代从上文推断目标；
+      工具调用轨迹只用于界面展示，不进入长期记忆，避免上下文膨胀。</div>
+  </div>
+
+  <!-- A1 后台总览 -->
+  <div class="page" id="a1">
+    <div class="phead"><h2>后台管理 · 数据总览</h2><p>面向维护者查看系统运行状态与近期数据变更。</p></div>
+    <div class="grid g3" style="margin-bottom:14px">
+      <div class="card kpi"><div class="n">14</div><div class="t">已注册工具</div></div>
+      <div class="card kpi"><div class="n">6</div><div class="t">会话数</div></div>
+      <div class="card kpi"><div class="n">0</div><div class="t">异常工具调用</div></div>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h3>最近操作</h3>
+        <ul class="list">
+          <li><span>create_plan · 离散数学</span><span class="pill g">成功</span></li>
+          <li><span>add_course · 数据结构</span><span class="pill g">成功</span></li>
+          <li><span>write_file · ../../evil.txt</span><span class="pill" style="background:#FBE9E5;color:#C4553B">已拦截</span></li>
+          <li><span>add_task · 软工实验报告</span><span class="pill g">成功</span></li>
+        </ul>
+      </div>
+      <div class="card"><h3>运行环境</h3>
+        <ul class="list">
+          <li><span>Java 运行时</span><span>11</span></li>
+          <li><span>第三方依赖</span><span>0</span></li>
+          <li><span>监听端口</span><span>8080</span></li>
+          <li><span>模型</span><span>deepseek-flash</span></li>
+          <li><span>工作区</span><span>workspace/</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="rule"><b>交互规则：</b>数据每三十秒轮询刷新；越权写入记入异常列表但不会中断服务；
+      后台页面不提供删除全部数据的入口，避免误操作。</div>
+  </div>
+
+  <!-- A2 工具注册表 -->
+  <div class="page" id="a2">
+    <div class="phead"><h2>后台管理 · 工具注册表</h2><p>同一份工具描述既用于大模型调用，也通过 MCP 对外暴露。</p></div>
+    <div class="card">
+      <h3>已注册工具 <span class="tag">14 个</span></h3>
+      <table><thead><tr><th>分类</th><th>工具名</th><th>入参</th><th>作用</th></tr></thead><tbody>
+        <tr><td>计划</td><td>create_plan</td><td>goal, days, topics</td><td>生成逐日复习计划</td></tr>
+        <tr><td>计划</td><td>list_plans</td><td>无</td><td>列出全部计划</td></tr>
+        <tr><td>计划</td><td>finish_plan_item</td><td>planId, day</td><td>标记某天完成</td></tr>
+        <tr><td>课表</td><td>add_course</td><td>name, day, time</td><td>登记课程</td></tr>
+        <tr><td>课表</td><td>list_courses</td><td>无</td><td>列出课表</td></tr>
+        <tr><td>任务</td><td>add_task</td><td>title, due</td><td>登记待办</td></tr>
+        <tr><td>任务</td><td>list_tasks</td><td>无</td><td>列出待办</td></tr>
+        <tr><td>任务</td><td>complete_task</td><td>title</td><td>标记完成</td></tr>
+        <tr><td>任务</td><td>remove_task</td><td>title</td><td>删除待办</td></tr>
+        <tr><td>查询</td><td>today_overview</td><td>无</td><td>汇总今日安排</td></tr>
+        <tr><td>查询</td><td>export_report</td><td>无</td><td>导出文本报告</td></tr>
+        <tr><td>通用</td><td>calculate</td><td>expression</td><td>四则运算求值</td></tr>
+        <tr><td>通用</td><td>current_time</td><td>无</td><td>当前时间</td></tr>
+        <tr><td>通用</td><td>system_info</td><td>无</td><td>运行环境信息</td></tr>
+      </tbody></table>
+    </div>
+    <div class="rule"><b>交互规则：</b>工具名全局唯一；新增工具只需实现统一接口并注册，模型端与 MCP 端自动生效；
+      工具不存在、参数非法或执行异常，统一转成错误文本交还模型。</div>
+  </div>
+
+  <!-- A3 会话日志 -->
+  <div class="page" id="a3">
+    <div class="phead"><h2>后台管理 · 会话日志</h2><p>按会话查看用户问题、最终回复与工具调用次数。</p></div>
+    <div class="grid g21">
+      <div class="card"><h3>会话列表</h3>
+        <table><thead><tr><th>会话</th><th>最近问题</th><th>工具调用</th><th>时间</th></tr></thead><tbody>
+          <tr><td>会话 01</td><td>刚才那个计划第一天学什么</td><td>7 次</td><td>11-09 14:22</td></tr>
+          <tr><td>会话 02</td><td>下周三交软工报告</td><td>2 次</td><td>11-09 11:05</td></tr>
+          <tr><td>会话 03</td><td>帮我算一下 (12+8)*3/2</td><td>1 次</td><td>11-08 20:41</td></tr>
+          <tr><td>会话 04</td><td>周三上午 08:00 有数据结构</td><td>1 次</td><td>11-08 09:12</td></tr>
+        </tbody></table>
+      </div>
+      <div class="card"><h3>会话 01 详情</h3>
+        <ul class="list">
+          <li><span>消息条数</span><span>12</span></li>
+          <li><span>记忆窗口</span><span>20 条</span></li>
+          <li><span>工具调用</span><span>7 次</span></li>
+          <li><span>持久化文件</span><span>history/01.json</span></li>
+        </ul>
+        <div class="trace" style="display:block;margin-top:12px;border-style:solid">
+          最近一次：create_plan → 已生成 11 天计划</div>
+      </div>
+    </div>
+    <div class="rule"><b>交互规则：</b>点击会话行在右侧展示详情；长期记忆只保存用户问题与最终回复，
+      工具中间结果不落盘；日志仅本机可读，不上传。</div>
+  </div>
+
+  <!-- A4 系统配置 -->
+  <div class="page" id="a4">
+    <div class="phead"><h2>后台管理 · 系统配置</h2><p>模型、端口与运行模式通过环境变量注入，密钥不写入配置文件。</p></div>
+    <div class="grid g2">
+      <div class="card"><h3>运行参数</h3>
+        <div class="formrow"><label>模型名</label><input value="deepseek-flash"></div>
+        <div class="formrow"><label>接口地址</label><input value="https://api.deepseek.com"></div>
+        <div class="formrow"><label>监听端口</label><input value="8080"></div>
+        <div class="formrow"><label>决策循环上限</label><input value="5"></div>
+        <div class="formrow"><label>记忆窗口</label><input value="20"></div>
+        <div class="formrow"><label>密钥来源</label><input value="环境变量 DEEPSEEK_API_KEY" readonly></div>
+      </div>
+      <div class="card"><h3>运行模式</h3>
+        <div class="formrow"><label>真实模型</label><div class="switch"><i></i></div></div>
+        <div class="formrow"><label>离线演示模式</label><div class="switch" style="background:#C9D8E8"><i style="right:24px"></i></div></div>
+        <div class="formrow"><label>MCP 端点</label><div class="switch"><i></i></div></div>
+        <div class="formrow"><label>公网隧道</label><div class="switch" style="background:#C9D8E8"><i style="right:24px"></i></div></div>
+        <p style="font-size:12px;color:var(--muted);line-height:1.8;margin-top:8px">
+          未配置密钥时自动进入离线模式，工具仍真实执行；切换模型只需修改接口地址与模型名两个环境变量。</p>
+      </div>
+    </div>
+    <div class="rule"><b>交互规则：</b>配置修改后需重启服务生效；密钥只从环境变量读取，不出现在页面、日志与仓库中；
+      公网隧道按需开启，演示结束后关闭。</div>
+  </div>
+
+  </div>
+</div>
+
+<div class="modal" id="modal"><div class="box">
+  <h3>新增记录</h3>
+  <div class="formrow"><label>名称</label><input placeholder="例如：软件工程"></div>
+  <div class="formrow"><label>时间 / 截止</label><input placeholder="例如：周五 或 2026-11-20"></div>
+  <div style="text-align:right;margin-top:16px">
+    <button class="btn ghost" onclick="closeModal()">取消</button>
+    <button class="btn" onclick="closeModal()">保存</button>
+  </div>
+</div></div>
+
+<script>
+function show(id, el){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('on')});
+  document.getElementById(id).classList.add('on');
+  document.querySelectorAll('.nav a').forEach(function(a){a.classList.remove('on')});
+  if(el) el.classList.add('on');
+}
+function quick(chip){ document.getElementById('inp').value = chip.textContent.trim(); }
+function send(){
+  var v = document.getElementById('inp').value.trim();
+  if(!v) return;
+  var box = document.getElementById('msgs');
+  var u = document.createElement('div'); u.className='msg u'; u.textContent=v;
+  var a = document.createElement('div'); a.className='msg a';
+  a.innerHTML='已收到，正在判断是否需要调用工具…<details class="trace"><summary>查看工具调用过程</summary>调用对应工具 → 已写入本地文件并刷新右侧面板</details>';
+  box.appendChild(u); box.appendChild(a); box.scrollTop = box.scrollHeight;
+  document.getElementById('inp').value='';
+}
+function openModal(){ document.getElementById('modal').classList.add('on'); }
+function closeModal(){ document.getElementById('modal').classList.remove('on'); }
+</script>
+</body>
+</html>
