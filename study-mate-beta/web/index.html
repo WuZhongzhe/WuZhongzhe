@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学伴 StudyMate · 智能学业助手</title>
+    <link rel="icon" href="logo.svg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="beta.css">
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar">
+        <div class="brand">
+            <img src="logo.svg" alt="学伴" class="logo">
+            <div>
+                <h1>学伴 StudyMate</h1>
+                <p id="modelInfo">加载中…</p>
+            </div>
+        </div>
+
+        <div class="account-box">
+            <div id="accountInfo" class="account-info">当前：访客</div>
+            <div class="account-fields">
+                <input id="authUser" type="text" placeholder="用户名" autocomplete="off">
+                <input id="authPass" type="password" placeholder="密码" autocomplete="off">
+            </div>
+            <div class="account-actions">
+                <button id="loginBtn" type="button">登录</button>
+                <button id="registerBtn" type="button">注册</button>
+                <button id="logoutBtn" type="button" hidden>退出</button>
+            </div>
+        </div>
+
+        <button id="newChat" class="primary">新建会话</button>
+        <div class="section-title">试试这样说</div>
+        <div class="examples">
+            <button class="chip" data-example="帮我制定复习离散数学的计划，10天后考试，包括命题逻辑、图论、组合数学">制定复习计划</button>
+            <button class="chip" data-example="下周三前要交编译原理实验报告">记一条 DDL</button>
+            <button class="chip" data-example="周三上午 08:00-09:40 有数据结构，在 A301">添加课程</button>
+            <button class="chip" data-example="把数据结构的上课地点改成 B301">改课程地点</button>
+            <button class="chip" data-example="顺延今天的学习项">顺延今天</button>
+            <button class="chip" data-example="今天有什么安排">今日概览</button>
+            <button class="chip" data-example="把学习情况导出成报告">导出报告</button>
+        </div>
+        <div class="section-title">可用工具</div>
+        <ul id="toolList" class="tool-list"></ul>
+        <div class="section-title">会话</div>
+        <input id="conversationSearch" class="conversation-search" type="search" placeholder="搜索会话标题或聊天内容" autocomplete="off">
+        <ul id="conversationList" class="conversation-list"></ul>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <h2>智能学业助手</h2>
+                <span id="sessionTag" class="tag"></span>
+            </div>
+            <button id="refreshBoard" class="ghost">刷新面板</button>
+        </header>
+
+        <div class="content">
+            <section class="chat-pane">
+                <div id="messages" class="messages">
+                    <div class="message bot">
+                        <div class="avatar">学</div>
+                        <div class="bubble">
+                            你好，我是**学伴**。说一句学习目标就能拆成逐日计划，也能记课表与 DDL。
+                            右侧「今日」面板里每一项都能直接勾完成或顺延，不必再打字。
+                        </div>
+                    </div>
+                </div>
+                <form id="composer" class="composer">
+                    <input id="input" type="text" placeholder="输入学习目标或待办，回车发送" autocomplete="off">
+                    <button type="submit" id="send">发送</button>
+                </form>
+            </section>
+
+            <section class="board-pane">
+                <div class="tabs">
+                    <button class="tab active" data-tab="today">今日</button>
+                    <button class="tab" data-tab="courses">课表</button>
+                    <button class="tab" data-tab="tasks">任务</button>
+                    <button class="tab" data-tab="plans">计划</button>
+                </div>
+                <div id="board" class="board"></div>
+            </section>
+        </div>
+    </main>
+</div>
+<script src="markdown.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

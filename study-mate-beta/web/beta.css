@@ -1,0 +1,203 @@
+/* beta 阶段新增界面：账户、会话搜索、今日计划项操作与空状态引导 */
+
+.account-box {
+    background: #fff;
+    border: 1px solid #e8ebf2;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 12px;
+}
+
+.account-info {
+    font-size: 12px;
+    color: #2c3e6b;
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+
+.account-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.account-fields input {
+    width: 100%;
+    padding: 6px 9px;
+    font-size: 12px;
+    border: 1px solid #dfe4f0;
+    border-radius: 7px;
+    outline: none;
+}
+
+.account-fields input:focus {
+    border-color: #4f7cff;
+}
+
+.account-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.account-actions button {
+    flex: 1;
+    padding: 5px 4px;
+    font-size: 12px;
+    color: #4f7cff;
+    background: #f2f6ff;
+    border: 1px solid #dce6ff;
+}
+
+.account-actions button:hover {
+    background: #e5ecff;
+}
+
+.account-actions #logoutBtn {
+    color: #d94b4b;
+    background: #fff5f5;
+    border-color: #f3d2d2;
+}
+
+.conversation-search {
+    width: 100%;
+    padding: 6px 9px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    border: 1px solid #dfe4f0;
+    border-radius: 7px;
+    outline: none;
+    background: #fff;
+}
+
+.conversation-search:focus {
+    border-color: #4f7cff;
+}
+
+.conversation-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    white-space: normal;
+}
+
+.conv-title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.conv-time {
+    flex: none;
+    font-size: 10px;
+    color: #a2a9ba;
+    font-weight: 400;
+}
+
+.composer label.attach {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 11px;
+    font-size: 12px;
+    color: #4f7cff;
+    background: #f2f6ff;
+    border: 1px solid #dce6ff;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.composer label.attach:hover {
+    background: #e5ecff;
+}
+
+.guide {
+    border-color: #d8e4ff;
+    background: #f7faff;
+}
+
+.guide-step {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    font-size: 12px;
+    color: #5a6275;
+    line-height: 1.55;
+    padding: 4px 0;
+}
+
+.guide-step b {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: #4f7cff;
+    color: #fff;
+    font-size: 11px;
+    text-align: center;
+    line-height: 17px;
+}
+
+.today-item,
+.plan-item {
+    align-items: center;
+    gap: 9px;
+}
+
+.today-item-main,
+.plan-item-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.today-item-main > span,
+.plan-item-main > span:last-child {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.item-actions {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-decoration: none;
+}
+
+button.item-action {
+    padding: 3px 8px;
+    font-size: 11px;
+    line-height: 1.3;
+    white-space: nowrap;
+    color: #4f7cff;
+    background: #fff;
+    border: 1px solid #dfe5f2;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+button.item-action:hover {
+    background: #f2f6ff;
+}
+
+button.item-action:disabled {
+    opacity: .5;
+    cursor: default;
+}
+
+.today-item.done .item-actions,
+.plan-item.done .item-actions {
+    text-decoration: none;
+}
+
+.plan-items {
+    margin-top: 8px;
+}
+
+.plan-items .meta {
+    margin-right: 5px;
+}

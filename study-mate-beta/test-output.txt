@@ -1,0 +1,68 @@
+============================================================
+  学伴 StudyMate · beta 关键模块自动化测试
+  Java 25.0.2   2026-12-20 14:50:03
+============================================================
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.sqlite.SQLiteJDBCLoader in an unnamed module (file:/E:/study-mate/study-mate-beta/lib/sqlite-jdbc-3.45.3.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+数据库文件：C:\Users\Admin\AppData\Local\Temp\studymate-beta-test.db
+  [PASS] 01 关系模式落地 9 张表  →  conversations, courses, messages, plan_items, plans, sessions, tasks, tool_traces, us…
+  [PASS] 02 默认访客账户存在  →  guest id=1
+  [PASS] 03 注册账户成功
+  [PASS] 04 注册账户成功（第二个）
+  [PASS] 05 重复用户名被拒绝
+  [PASS] 06 错误密码被拒绝
+  [PASS] 07 正确密码可登录
+  [PASS] 08 登录凭证可解析出账户  →  301fc6b9…
+  [PASS] 09 账户隔离：甲的课程数 1、乙为 0  →  甲=1 乙=0
+  [PASS] 10 课程修改写回数据库  →  B301
+  [PASS] 11 离线规则解析出上课地点  →  {"name":"数据结构","dayOfWeek":"3","startTime":"08:00","endTime":"09:40","location":"A301…
+  [PASS] 12 绝对日期解析
+  [PASS] 13 相对天数解析
+  [PASS] 14 明天解析
+  [PASS] 15 计划按天均分 11 天  →  共 11 天
+  [PASS] 16 计划首日为今天  →  2026-12-20
+  [PASS] 17 知识点被拆进学习项
+  [PASS] 18 今日项可标记完成  →  已把 2026-12-20 的学习项标记为完成，当前进度 9%
+  [PASS] 19 可取消完成标记
+  [PASS] 20 顺延后日期整体后移  →  2026-12-21
+  [PASS] 21 学习项内容可改写
+  [PASS] 22 对话里的顺延命中新工具
+  [PASS] 23 清除计划不会被课程分支抢走
+  [PASS] 24 会话名自动生成且可读  →  离散数学 · 复习计划
+  [PASS] 25 会话名不是随机 ID
+  [PASS] 26 消息完整落盘  →  共 2 条
+  [PASS] 27 工具轨迹落盘
+  [PASS] 28 会话搜索命中正文
+  [PASS] 29 标题生成覆盖多种意图
+  [PASS] 30 未知工具不抛异常  →  错误：未找到工具 no_such_tool，可用工具：add_course, list_courses, update_course, remove_course, ad…
+  [PASS] 31 路径越权被拒绝  →  错误：工具 export_report 执行失败 —— 不允许写入工作区之外的路径
+  [PASS] 32 MCP 工具清单含新工具
+数据库文件：C:\Users\Admin\AppData\Local\Temp\studymate-beta-test.db
+  [PASS] 33 重启后课程仍在  →  共 1 门
+  [PASS] 34 重启后计划与改写内容仍在
+  [PASS] 35 重启后会话标题仍在
+  [PASS] 36 重启后工具轨迹仍在
+  [PASS] 37 重启后登录凭证仍有效
+数据库文件：C:\Users\Admin\AppData\Local\Temp\studymate-period-test.db
+  [PASS] 38 第一二节换算为 08:30-10:05
+  [PASS] 39 第 3 节换算为 10:25-11:10
+  [PASS] 40 第 3-4 节换算为 10:25-12:00
+  [PASS] 41 第 1、2 节换算为 08:30-10:05
+  [PASS] 42 第 3 到 5 节跨午休取首尾
+  [PASS] 43 第 11-12 节换算为 19:20-20:55
+  [PASS] 44 第十二节换算为 20:10-20:55
+  [PASS] 45 第 13 节越界不换算
+  [PASS] 46 时间表覆盖 12 节
+  [PASS] 47 对话里节次命中加课工具
+  [PASS] 48 对话里节次换算起止时间  →  {"name":"数据结构","dayOfWeek":"3","startTime":"08:30","endTime":"10:05"}
+  [PASS] 49 明确时间段优先于节次表  →  {"name":"数据结构","dayOfWeek":"3","startTime":"08:00","endTime":"09:40"}
+  [PASS] 50 上午不算特别说明  →  {"name":"数据结构","dayOfWeek":"7","startTime":"08:30","endTime":"10:05"}
+  [PASS] 51 改课也按节次表换算  →  {"keyword":"数据结构","startTime":"08:30","endTime":"10:05"}
+  [PASS] 52 工具层兜底换算原样节次入参  →  周三 08:30-10:05 离散数学
+------------------------------------------------------------
+  合计 52 项，通过 52 项，失败 0 项
+  结果：全部通过
+============================================================
